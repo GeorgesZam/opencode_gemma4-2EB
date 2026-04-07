@@ -25,8 +25,13 @@ const (
 )
 
 func dataDir() string {
-	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".opencode-gemma4")
+	exe, err := os.Executable()
+	if err != nil {
+		home, _ := os.UserHomeDir()
+		return filepath.Join(home, ".opencode-gemma4")
+	}
+	// Store everything next to the .exe so it's fully portable
+	return filepath.Join(filepath.Dir(exe), "data")
 }
 
 func nodeDir() string { return filepath.Join(dataDir(), "node") }
